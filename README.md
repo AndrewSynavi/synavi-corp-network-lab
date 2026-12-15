@@ -61,12 +61,6 @@ Pings from `PC Sales` (`192.168.20.50`) to IT (`192.168.10.50`) and Management (
 
 ![NAT Translations](screenshots/08-nat-pat-translations.png)
 
-## Issues Fixed During Setup
-
-- **Native VLAN mismatch:** After setting `native vlan 99` on `SW-ACC1` and `SW-ACC2`, `SW-CORE` logged `%CDP-4-NATIVE_VLAN_MISMATCH` and dropped frames until `Fa0/5` and `Fa0/6` on `SW-CORE` were updated to match.
-- **Wrong subnet in `IT_POOL`:** A typo in the DHCP start IP (`192.168.50.50` instead of `192.168.10.50`) placed `PC IT` outside its `/24` gateway subnet, causing return traffic timeouts until the scope was fixed and the lease renewed.
-- **BPDU Guard on uplinks:** Enabling `bpduguard` on trunk ports put the links into `err-disabled` as soon as switches exchanged BPDUs. Removed `bpduguard` and `port-security` from trunk interfaces and kept them strictly on access ports.
-
 ## Repository Files
 
 - `synavi-corp-network.pkt` - Cisco Packet Tracer lab file (v8.2+)
